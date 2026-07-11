@@ -1,35 +1,400 @@
-.brand-mark{width:48px;height:48px;flex:0 0 48px;background:transparent;overflow:hidden}
-.brand-mark img{display:block;width:100%;height:100%;object-fit:contain}
+.brand-mark {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    background: transparent;
+    overflow: hidden
+}
 
-.hero-carousel{min-height:calc(100svh - 86px);height:calc(100svh - 86px);background:#102a23}
-.carousel-slide{transform:scale(1.04);transition:opacity .85s ease,transform 6s ease-out}
-.carousel-slide.active{transform:scale(1)}
-.carousel-overlay{background:linear-gradient(90deg,#071d18db 0%,#071d187a 42%,#071d181c 74%,#071d183d 100%)}
-.carousel-copy{position:absolute;z-index:1;left:10vw;bottom:clamp(110px,16vh,165px);color:#f6f7ef;max-width:min(720px,70vw)}
-.carousel-kicker{margin:0 0 17px;font:11px 'DM Mono';letter-spacing:.16em;color:#d7ed69}
-.carousel-title{display:inline-flex;flex-direction:column;gap:15px;color:inherit;text-decoration:none;font-size:clamp(48px,6vw,88px);font-weight:600;line-height:1.04;letter-spacing:-.07em;transition:color .2s}
-.carousel-title:hover{color:var(--lime)}
-.carousel-title span{font:11px 'DM Mono';font-weight:400;letter-spacing:.14em}
-.carousel-navigation{position:absolute;z-index:1;right:5.5vw;bottom:35px;left:10vw;display:flex;align-items:center;gap:18px;color:#f6f7ef}
-.carousel-progress{display:flex;gap:8px;flex:1;max-width:440px}
-.carousel-progress button{height:3px;flex:1;border:0;padding:0;background:#f5f8ed73;cursor:pointer;transition:background .25s,transform .25s}
-.carousel-progress button.active{background:var(--lime);transform:scaleY(1.5)}
-.carousel-index{margin:0;font:12px 'DM Mono';letter-spacing:.08em;white-space:nowrap}
-.carousel-index span{color:#d9e4d7a3}
-.carousel-controls{position:static;display:flex;gap:8px}
-.carousel-controls>button{width:40px;height:40px;border:1px solid #f5f9eda6;background:#102a2366;color:#fff;font-size:20px;cursor:pointer;transition:.2s}
-.carousel-controls>button:hover{background:var(--lime);border-color:var(--lime);color:var(--green)}
+.brand-mark img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain
+}
 
-.detail-page{min-height:100vh;background:var(--cream)}
-.detail-hero{position:relative;min-height:430px;display:flex;align-items:end;padding:80px 10vw;overflow:hidden;color:#fff}
-.detail-hero img{object-fit:cover;z-index:0}.detail-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#071d18d9,#071d1833);z-index:1}
-.detail-heading{position:relative;z-index:2;max-width:760px}.detail-heading p{margin:0 0 15px;font:12px 'DM Mono';letter-spacing:.16em;color:var(--lime)}.detail-heading h1{margin:0;font-size:clamp(42px,6vw,78px);line-height:1.08;letter-spacing:-.06em}
-.detail-content{max-width:900px;padding:76px 10vw 105px}.detail-content h2{margin:0 0 18px;font-size:26px}.detail-content p{max-width:650px;margin:0;color:var(--muted);font-size:16px;line-height:2}.detail-content a{display:inline-block;margin-top:34px;color:var(--ink);border-bottom:1px solid currentColor;padding-bottom:5px;text-decoration:none}
+.hero-carousel {
+    min-height: calc(100svh - 86px);
+    height: calc(100svh - 86px);
+    background: #102a23
+}
 
-@media(max-width:760px){
-  .hero-carousel{min-height:calc(100svh - 76px);height:calc(100svh - 76px)}
-  .carousel-copy{left:7vw;right:7vw;bottom:122px;max-width:none}
-  .carousel-title{font-size:clamp(43px,13vw,62px)}
-  .carousel-navigation{left:7vw;right:7vw;bottom:24px;gap:12px}.carousel-progress{max-width:none}.carousel-controls>button{width:36px;height:36px}
-  .detail-hero{min-height:350px;padding:60px 7vw}.detail-content{padding:58px 7vw 76px}
+.carousel-slide {
+    transform: scale(1.04);
+    transition: opacity .85s ease, transform 6s ease-out
+}
+
+.carousel-slide.active {
+    transform: scale(1)
+}
+
+.carousel-overlay {
+    background: linear-gradient(90deg, #071d18db 0%, #071d187a 42%, #071d181c 74%, #071d183d 100%)
+}
+
+.carousel-copy {
+    position: absolute;
+    z-index: 1;
+    left: 10vw;
+    bottom: clamp(110px, 16vh, 165px);
+    width: min(900px, 87vw);
+    color: #f6f7ef;
+    max-width: min(900px, 87vw)
+}
+
+.carousel-kicker {
+    margin: 0 0 17px;
+    font: 11px 'DM Mono';
+    letter-spacing: .16em;
+    color: #d7ed69
+}
+
+.carousel-title {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    color: inherit;
+    text-decoration: none;
+    font-size: clamp(38px, 4.5vw, 64px);
+    font-family: "Microsoft YaHei UI", sans-serif;
+    font-weight: bold;
+    line-height: 1.04;
+    letter-spacing: -.07em;
+    transition: color .2s
+}
+
+.carousel-title:hover {
+    color: var(--lime)
+}
+
+.carousel-title-text {
+    display: -webkit-box;
+    overflow: hidden;
+    letter-spacing: .03em;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: pre-line;
+}
+
+.carousel-title-action {
+    font: 12px 'DM Mono';
+    font-weight: 400;
+    letter-spacing: .14em
+}
+
+.carousel-navigation {
+    position: absolute;
+    z-index: 1;
+    right: 5.5vw;
+    bottom: 35px;
+    left: 10vw;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: #f6f7ef
+}
+
+.carousel-progress {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    max-width: 360px;
+    height: 28px
+}
+
+.carousel-progress button {
+    position: relative;
+    flex: 1;
+    height: 28px;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer
+}
+
+.carousel-progress button:before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    height: 3px;
+    transform: translateY(-50%);
+    background: #f5f8ed73;
+    transition: height .24s ease, background .24s ease, box-shadow .24s ease
+}
+
+.carousel-progress button.active:before {
+    background: var(--lime);
+    box-shadow: 0 0 10px #d7ed6970
+}
+
+.carousel-navigation:hover .carousel-progress button:before, .carousel-progress button:hover:before, .carousel-progress button:focus-visible:before {
+    height: 8px
+}
+
+.carousel-progress button:hover:before, .carousel-progress button:focus-visible:before {
+    background: #f5f8ed
+}
+
+.carousel-progress button.active:hover:before, .carousel-progress button.active:focus-visible:before {
+    background: var(--lime)
+}
+
+.carousel-progress button:focus-visible {
+    outline: 1px solid var(--lime);
+    outline-offset: 3px
+}
+
+.carousel-index {
+    margin: 0;
+    font: 12px 'DM Mono';
+    letter-spacing: .08em;
+    white-space: nowrap
+}
+
+.carousel-index span {
+    color: #d9e4d7a3
+}
+
+.detail-page {
+    min-height: 100vh;
+    background: var(--cream)
+}
+
+.detail-layout {
+    width: min(1200px, 100%);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: clamp(48px, 7vw, 96px);
+    margin: 0 auto;
+    padding: 76px 10vw 105px
+}
+
+.detail-content {
+    min-width: 0
+}
+
+.detail-back {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 42px;
+    color: #65747d;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color .2s, transform .2s
+}
+
+.detail-back:hover {
+    color: #173b5b;
+    transform: translateX(-3px)
+}
+
+.detail-content h1 {
+    margin: 0 0 24px;
+    color: #173b5b;
+    font-size: clamp(24px, 2.8vw, 36px);
+    line-height: 1.25;
+    letter-spacing: -.015em
+}
+
+.detail-meta {
+    max-width: 650px;
+    border-top: 1px solid #d5d9dd;
+    margin: 0 0 40px;
+    padding-top: 14px;
+    color: #7d858d;
+    font-size: 13px
+}
+
+.detail-content h2 {
+    margin: 0 0 18px;
+    font-size: 26px
+}
+
+.detail-content p {
+    max-width: 650px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 2
+}
+
+.detail-latest {
+    padding-top: 58px
+}
+
+.detail-latest-heading {
+    display: inline-flex;
+    margin: 0 0 24px;
+    color: #173b5b;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none
+}
+
+.detail-latest-heading span {
+    margin-left: 8px;
+    transition: transform .2s
+}
+
+.detail-latest-heading:hover span {
+    transform: translateX(4px)
+}
+
+.detail-latest-list {
+    border-left: 1px solid #cfd5d9
+}
+
+.detail-latest article {
+    position: relative;
+    padding: 0 0 28px 20px
+}
+
+.detail-latest article:before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: -4px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #6f8493
+}
+
+.detail-latest time {
+    display: block;
+    margin-bottom: 8px;
+    color: #7d858d;
+    font: 12px 'DM Mono'
+}
+
+.detail-latest article a {
+    display: block;
+    color: #35444e;
+    font-size: 14px;
+    line-height: 1.7;
+    text-decoration: none;
+    transition: color .2s
+}
+
+.detail-latest article a:hover {
+    color: #173b5b
+}
+
+.news-list h3 a {
+    color: inherit;
+    text-decoration: none
+}
+
+.news-list h3 a:hover {
+    color: #35647e
+}
+
+.news-page {
+    min-height: 100vh;
+    background: var(--cream)
+}
+
+.news-page-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 76px 10vw 105px
+}
+
+.news-page-label {
+    margin: 0 0 12px;
+    color: #71808a;
+    font: 12px 'DM Mono';
+    letter-spacing: .14em
+}
+
+.news-page-content > h1 {
+    margin: 0 0 42px;
+    color: #173b5b;
+    font-size: clamp(32px, 4vw, 48px)
+}
+
+.news-archive {
+    border-top: 1px solid #d5d9dd
+}
+
+.news-archive article {
+    display: grid;
+    grid-template-columns: 125px 1fr;
+    gap: 24px;
+    padding: 25px 0;
+    border-bottom: 1px solid #d5d9dd
+}
+
+.news-archive time, .news-archive p {
+    margin: 0;
+    color: #7d858d;
+    font: 12px 'DM Mono'
+}
+
+.news-archive h2 {
+    margin: 8px 0 0;
+    font-size: 20px;
+    font-weight: 500
+}
+
+.news-archive h2 a {
+    color: #273640;
+    text-decoration: none
+}
+
+.news-archive h2 a:hover {
+    color: #173b5b
+}
+
+@media (max-width: 760px) {
+    .hero-carousel {
+        min-height: calc(100svh - 76px);
+        height: calc(100svh - 76px)
+    }
+
+    .carousel-copy {
+        left: 7vw;
+        right: 7vw;
+        bottom: 122px;
+        width: auto;
+        max-width: none
+    }
+
+    .carousel-title {
+        font-size: clamp(43px, 13vw, 62px)
+    }
+
+    .carousel-navigation {
+        left: 7vw;
+        right: 7vw;
+        bottom: 24px;
+        gap: 12px
+    }
+
+    .carousel-progress {
+        max-width: none
+    }
+
+    .detail-layout {
+        grid-template-columns: 1fr;
+        gap: 50px;
+        padding: 58px 7vw 76px
+    }
+
+    .detail-latest {
+        padding-top: 0
+    }
+
+    .news-page-content {
+        padding: 58px 7vw 76px
+    }
+
+    .news-archive article {
+        grid-template-columns: 1fr;
+        gap: 9px
+    }
 }

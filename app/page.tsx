@@ -13,7 +13,7 @@ const news = [
 ];
 
 function Brand() {
-  return <a className="brand" href="#top" aria-label="返回首页"><span className="brand-mark">IC</span><span><strong>智算与可信系统实验室</strong><small>INTELLIGENT COMPUTING &amp; SECURE SYSTEMS LAB</small></span></a>;
+  return <a className="brand" href="#top" aria-label="返回首页"><span className="brand-mark"><img src="/images/zstulogo.jpg" alt="浙江理工大学校徽" /></span><span><strong>浙江理工大学网络空间安全实验室</strong><small>Zhejiang Sci-Tech University Cyberspace Security Laboratory</small></span></a>;
 }
 
 export default function Home() {

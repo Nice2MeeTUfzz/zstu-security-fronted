@@ -3,8 +3,8 @@ import "./globals.css";
 import "./hero-adjustments.css";
 
 export const metadata: Metadata = {
-  title: "智算与可信系统实验室 | ICSS Lab",
-  description: "智算与可信系统实验室官方网站",
+  title: "浙江理工大学网络空间安全实验室 | Cyberspace Security Laboratory",
+  description: "网络空间安全实验室官方网站",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

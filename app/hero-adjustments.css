@@ -13,6 +13,79 @@
     object-fit: contain
 }
 
+footer .brand-mark {
+    background: transparent
+}
+
+.home-news-date {
+    font-size: 13px !important
+}
+
+.site-nav {
+    align-self: stretch;
+    align-items: stretch
+}
+
+.nav-menu {
+    position: relative;
+    display: flex;
+    align-items: center
+}
+
+.nav-menu > a {
+    display: flex;
+    align-items: center;
+    height: 100%
+}
+
+.site-nav > a {
+    display: flex;
+    align-items: center;
+    height: 100%
+}
+
+.nav-menu > a:after {
+    content: "⌄";
+    margin-left: 6px;
+    font-size: 12px;
+    transition: transform .2s
+}
+
+.nav-menu:hover > a:after, .nav-menu:focus-within > a:after {
+    transform: rotate(180deg)
+}
+
+.nav-dropdown {
+    position: absolute;
+    top: calc(100% - 1px);
+    left: 50%;
+    min-width: 154px;
+    padding: 9px;
+    border: 1px solid #d7dbd4;
+    background: #fbfbf7;
+    box-shadow: 0 12px 30px #17211d1c;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 8px);
+    transition: opacity .18s ease, transform .18s ease, visibility .18s
+}
+
+.nav-menu:hover .nav-dropdown, .nav-menu:focus-within .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0)
+}
+
+.site-header .nav-dropdown a {
+    display: block;
+    padding: 9px 11px;
+    white-space: nowrap
+}
+
+.site-header .nav-dropdown a:hover {
+    background: #e7eee4
+}
+
 .hero-carousel {
     min-height: calc(100svh - 86px);
     height: calc(100svh - 86px);
@@ -304,6 +377,21 @@
     padding: 76px 10vw 105px
 }
 
+.news-page-layout {
+    width: min(1200px, 100%);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 150px;
+    gap: clamp(40px, 7vw, 90px);
+    margin: 0 auto;
+    padding: 76px 10vw 105px
+}
+
+.news-page-layout .news-page-content {
+    max-width: none;
+    margin: 0;
+    padding: 0
+}
+
 .news-page-label {
     margin: 0 0 12px;
     color: #71808a;
@@ -326,7 +414,8 @@
     grid-template-columns: 125px 1fr;
     gap: 24px;
     padding: 25px 0;
-    border-bottom: 1px solid #d5d9dd
+    border-bottom: 1px solid #d5d9dd;
+    scroll-margin-top: 28px
 }
 
 .news-archive time, .news-archive p {
@@ -348,6 +437,174 @@
 
 .news-archive h2 a:hover {
     color: #173b5b
+}
+
+.news-timeline {
+    position: sticky;
+    top: 38px;
+    align-self: start;
+    margin-top: 101px
+}
+
+.news-timeline > p {
+    margin: 0 0 18px;
+    color: #173b5b;
+    font-size: 16px;
+    font-weight: 700
+}
+
+.news-timeline nav {
+    border-left: 1px solid #cfd5d9
+}
+
+.news-timeline a {
+    position: relative;
+    display: block;
+    padding: 0 0 22px 18px;
+    color: #7d858d;
+    text-decoration: none
+}
+
+.news-timeline a:before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: -4px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #6f8493;
+    transition: background .2s, transform .2s
+}
+
+.news-timeline a:hover {
+    color: #173b5b
+}
+
+.news-timeline a:hover:before {
+    background: #173b5b;
+    transform: scale(1.35)
+}
+
+.news-timeline time {
+    font: 12px 'DM Mono'
+}
+
+.subpage {
+    min-height: 100vh;
+    background: var(--cream)
+}
+
+.subpage-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 76px 10vw 105px
+}
+
+.subpage-label {
+    margin: 0 0 12px;
+    color: #71808a;
+    font: 12px 'DM Mono';
+    letter-spacing: .14em
+}
+
+.subpage-content > h1 {
+    margin: 0 0 28px;
+    color: #173b5b;
+    font-size: clamp(32px, 4vw, 48px)
+}
+
+.subpage-divider {
+    max-width: 760px;
+    border-top: 1px solid #d5d9dd;
+    margin-bottom: 30px
+}
+
+.subpage-lead, .about-person > p:not(.subpage-label), .about-students > p {
+    max-width: 730px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 2
+}
+
+.about-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    max-width: 900px;
+    margin-top: 58px
+}
+
+.about-metrics b {
+    display: block;
+    color: #173b5b;
+    font: 500 38px 'DM Mono'
+}
+
+.about-metrics span {
+    color: var(--muted);
+    font-size: 13px
+}
+
+.about-person, .about-students {
+    max-width: 800px;
+    padding: 28px 0;
+    border-bottom: 1px solid #d5d9dd
+}
+
+.about-person h2, .about-students h2, .subpage-content > h2 {
+    margin: 0 0 16px;
+    color: #273640;
+    font-size: 25px
+}
+
+.about-person h2 small {
+    margin-left: 8px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 400
+}
+
+.about-person .tags {
+    margin-top: 22px
+}
+
+.direction-list {
+    max-width: 850px;
+    border-top: 1px solid #d5d9dd
+}
+
+.direction-list a {
+    display: grid;
+    grid-template-columns: 180px 1fr auto;
+    gap: 22px;
+    align-items: center;
+    padding: 24px 0;
+    border-bottom: 1px solid #d5d9dd;
+    color: #273640;
+    text-decoration: none;
+    transition: color .2s, padding-left .2s
+}
+
+.direction-list a:hover {
+    padding-left: 10px;
+    color: #173b5b
+}
+
+.direction-list span {
+    color: #71808a;
+    font: 11px 'DM Mono';
+    letter-spacing: .08em
+}
+
+.direction-list b {
+    font-size: 21px
+}
+
+.direction-list i {
+    font-size: 20px;
+    font-style: normal
 }
 
 @media (max-width: 760px) {
@@ -391,6 +648,39 @@
 
     .news-page-content {
         padding: 58px 7vw 76px
+    }
+
+    .news-page-layout {
+        grid-template-columns: 1fr;
+        gap: 42px;
+        padding: 58px 7vw 76px
+    }
+
+    .news-page-layout .news-page-content {
+        padding: 0
+    }
+
+    .news-timeline {
+        position: static;
+        margin-top: 0
+    }
+
+    .subpage-content {
+        padding: 58px 7vw 76px
+    }
+
+    .about-metrics {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 26px
+    }
+
+    .direction-list a {
+        grid-template-columns: 1fr auto;
+        gap: 10px
+    }
+
+    .direction-list span {
+        grid-column: 1 / -1
     }
 
     .news-archive article {

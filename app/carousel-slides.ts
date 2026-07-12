@@ -11,7 +11,7 @@ export const carouselSlides: CarouselSlide[] = [
   {
     label: "01",
     slug: "cybersecurity-undergraduate-program",
-    title: "喜报：新增网络空间安全本科专业",
+    title: "新增网络空间安全本科专业",
     src: "/images/researchers.png",
     alt: "网络空间安全专业研究人员",
   },

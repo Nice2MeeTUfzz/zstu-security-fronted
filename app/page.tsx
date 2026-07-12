@@ -1,4 +1,3 @@
-import { ChatAssistant } from "./components/chat-assistant";
 import { HeroCarousel } from "./components/hero-carousel";
 import Link from "next/link";
 import { latestNews } from "./latest-news";
@@ -14,7 +13,6 @@ export default function Home() {
       <HeroCarousel />
       <section className="news section" id="news"><div className="section-heading"><div><h2>最新动态</h2></div><Link className="arrow-link" href="/news">查看全部 <span>→</span></Link></div><div className="news-list">{latestNews.slice(0, 3).map(({ date, title, category, slug }) => <article key={slug}><time className="home-news-date">{date.slice(0, 7)}</time><h3><Link href={`/news/${slug}`}>{title}</Link></h3><span>{category}</span></article>)}</div></section>
     </main>
-    <footer><Brand /><p>© 2025 ICSS Lab · Zhejiang University of Science and Technology</p><a href="#top">BACK TO TOP ↑</a></footer>
-    <ChatAssistant />
+    <footer><Brand /></footer>
   </>;
 }

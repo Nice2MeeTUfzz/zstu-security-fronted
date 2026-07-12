@@ -17,6 +17,10 @@ footer .brand-mark {
     background: transparent
 }
 
+footer {
+    grid-template-columns: 1fr
+}
+
 .home-news-date {
     font-size: 13px !important
 }

@@ -17,8 +17,67 @@ footer .brand-mark {
     background: transparent
 }
 
-footer {
-    grid-template-columns: 1fr
+.site-footer {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(260px, .72fr) minmax(330px, 1.28fr);
+    align-items: center;
+    min-height: 245px;
+    padding: 58px 10vw;
+    overflow: hidden;
+    background: #173968;
+    isolation: isolate
+}
+
+.site-footer:after {
+    position: absolute;
+    z-index: -1;
+    right: 2vw;
+    bottom: -66px;
+    color: #fff;
+    content: "ZSTU";
+    font: 900 clamp(150px, 25vw, 400px)/.8 'DM Mono', monospace;
+    letter-spacing: -.12em;
+    opacity: .035;
+    pointer-events: none
+}
+
+.footer-logo {
+    display: block;
+    width: min(230px, 100%);
+    line-height: 0
+}
+
+.footer-logo img {
+    display: block;
+    width: 100%;
+    height: auto
+}
+
+.footer-address {
+    display: grid;
+    gap: 13px;
+    margin: 0;
+    margin-left: -52px;
+    padding-left: clamp(35px, 5vw, 88px);
+    border-left: 1px solid #ffffff3d;
+    color: #dce7f6;
+    font-style: normal;
+    font-size: 15px;
+    line-height: 1.8
+}
+
+.footer-address strong {
+    margin-bottom: 5px;
+    color: #fff;
+    font-size: 22px;
+    letter-spacing: .04em
+}
+
+.footer-address span:last-child {
+    color: inherit;
+    font: inherit;
+    letter-spacing: normal
 }
 
 .home-news-date {
@@ -142,7 +201,8 @@ footer {
 }
 
 .carousel-title:hover {
-    color: var(--lime)
+    color: #78b7f1;
+    text-shadow: 0 4px 20px #78b7f14d
 }
 
 .carousel-title-text {
@@ -204,8 +264,8 @@ footer {
 }
 
 .carousel-progress button.active:before {
-    background: var(--lime);
-    box-shadow: 0 0 10px #d7ed6970
+    background: #78b7f1;
+    box-shadow: 0 0 12px #78b7f185
 }
 
 .carousel-navigation:hover .carousel-progress button:before, .carousel-progress button:hover:before, .carousel-progress button:focus-visible:before {
@@ -217,11 +277,11 @@ footer {
 }
 
 .carousel-progress button.active:hover:before, .carousel-progress button.active:focus-visible:before {
-    background: var(--lime)
+    background: #78b7f1
 }
 
 .carousel-progress button:focus-visible {
-    outline: 1px solid var(--lime);
+    outline: 1px solid #78b7f1;
     outline-offset: 3px
 }
 
@@ -612,6 +672,30 @@ footer {
 }
 
 @media (max-width: 760px) {
+    .site-footer {
+        grid-template-columns: 1fr;
+        gap: 38px;
+        min-height: 0;
+        padding: 48px 7vw
+    }
+
+    .footer-logo {
+        width: min(190px, 70vw)
+    }
+
+    .footer-address {
+        gap: 8px;
+        margin-left: 0;
+        padding: 25px 0 0;
+        border-top: 1px solid #ffffff3d;
+        border-left: 0;
+        font-size: 14px
+    }
+
+    .footer-address strong {
+        font-size: 19px
+    }
+
     .hero-carousel {
         min-height: calc(100svh - 76px);
         height: calc(100svh - 76px)
